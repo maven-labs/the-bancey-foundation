@@ -254,24 +254,6 @@
 /* Uses text-decoration with a colour transition: transparent → currentColor.    */
 /* Works correctly on 2+ line titles because it underlines each wrapped line.    */
 /* Apply .animate-underline to the title, wrap in a .group parent.               */
-/* ─── Animated underline — single line sweeps left-to-right beneath the block ── */
-/* Apply to the heading/paragraph element directly (not an inner span).           */
-/* Uses ::after with scaleX(0→1). One line under the full block width.            */
-.animate-underline {
-  position: relative;
-}
-.animate-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1.5px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.group:hover .animate-underline::after {
-  transform: scaleX(1);
+.group:hover .animate-underline {
+  text-decoration: underline;
 }
