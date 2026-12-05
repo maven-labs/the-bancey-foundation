@@ -175,6 +175,18 @@ function InlinePhoto({
 
 // ─── Left sidebar — metadata + horizontal share (combined) ───────────────────
 
+// Each metadata section sits below a thick primary-coloured top border.
+function MetaSection({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="border-t-2 border-primary pt-4 pb-6">
+      <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+        {label}
+      </p>
+      {children}
+    </div>
+  );
+}
+
 function MetaSidebar({ article }: { article: Article }) {
   const handleCopy = async () => {
     try {
@@ -184,106 +196,90 @@ function MetaSidebar({ article }: { article: Article }) {
 
   return (
     <aside className="sticky top-24 hidden self-start lg:block">
-      <div className="space-y-5">
-        {/* Author — top of sidebar */}
-        {article.author && (
-          <div>
-            <div className="flex items-center gap-2.5">
-              {article.author.photo ? (
-                <Image
-                  src={article.author.photo.url}
-                  alt={article.author.name}
-                  width={36}
-                  height={36}
-                  className="h-9 w-9 rounded-full object-cover"
-                />
-              ) : (
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[13px] font-semibold text-primary">
-                  {article.author.name[0].toUpperCase()}
-                </div>
-              )}
-              <div>
-                <p className="text-[13px] font-semibold text-neutral-900">
-                  {article.author.name}
-                </p>
-                <p className="text-[11px] text-neutral-500">{article.author.role}</p>
+
+      {/* Authored by */}
+      {article.author && (
+        <MetaSection label="Authored by">
+          <div className="flex items-center gap-2.5">
+            {article.author.photo ? (
+              <Image
+                src={article.author.photo.url}
+                alt={article.author.name}
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-full object-cover"
+              />
+            ) : (
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[13px] font-semibold text-primary">
+                {article.author.name[0].toUpperCase()}
               </div>
-            </div>
-            {article.author.bio && (
-              <p className="mt-3 text-[11px] leading-relaxed text-neutral-400">
-                {article.author.bio}
-              </p>
             )}
+            <div>
+              <p className="text-[13px] font-semibold text-neutral-900">
+                {article.author.name}
+              </p>
+              <p className="text-[11px] text-neutral-500">{article.author.role}</p>
+            </div>
           </div>
-        )}
-
-        <div className="h-px bg-neutral-100" />
-
-        {/* Metadata fields */}
-        <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-            Published
-          </p>
-          <time dateTime={article.publishedOn} className="text-[13px] font-medium text-neutral-700">
-            {formatDate(article.publishedOn)}
-          </time>
-        </div>
-
-        <div>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-            Category
-          </p>
-          <p className="text-[13px] font-medium text-neutral-700">{article.category}</p>
-        </div>
-
-        {article.location && (
-          <div>
-            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-              Location
+          {article.author.bio && (
+            <p className="mt-3 text-[11px] leading-relaxed text-neutral-400">
+              {article.author.bio}
             </p>
-            <p className="text-[13px] font-medium text-neutral-700">{article.location}</p>
-          </div>
-        )}
+          )}
+        </MetaSection>
+      )}
 
-        {article.readingTime && (
-          <div>
-            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-              Read length
-            </p>
-            <p className="text-[13px] font-medium text-neutral-700">{article.readingTime} min</p>
-          </div>
-        )}
+      {/* Published */}
+      <MetaSection label="Published">
+        <time dateTime={article.publishedOn} className="text-[13px] font-medium text-neutral-700">
+          {formatDate(article.publishedOn)}
+        </time>
+      </MetaSection>
 
-        <div className="h-px bg-neutral-100" />
+      {/* Category */}
+      <MetaSection label="Category">
+        <p className="text-[13px] font-medium text-neutral-700">{article.category}</p>
+      </MetaSection>
 
-        {/* Share — horizontal row of icon buttons */}
-        <div>
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-            Share
-          </p>
-          <div className="flex items-center gap-2 flex-wrap">
-            {(["x", "facebook", "whatsapp"] as const).map((platform) => {
-              const Icon = Icons[platform as keyof typeof Icons];
-              const labels = { x: "Share on X", facebook: "Share on Facebook", whatsapp: "Share on WhatsApp" };
-              return (
-                <Link
-                  key={platform}
-                  href={shareUrl(platform)}
-                  aria-label={labels[platform]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
-                >
-                  <Icon className="size-4" />
-                </Link>
-              );
-            })}
-            <Button onClick={handleCopy} aria-label="Copy link" variant="outline" size="icon">
-              <Icons.copy className="size-4" />
-            </Button>
-          </div>
+      {/* Location — optional */}
+      {article.location && (
+        <MetaSection label="Location">
+          <p className="text-[13px] font-medium text-neutral-700">{article.location}</p>
+        </MetaSection>
+      )}
+
+      {/* Reading time — optional */}
+      {article.readingTime && (
+        <MetaSection label="Read length">
+          <p className="text-[13px] font-medium text-neutral-700">{article.readingTime} min</p>
+        </MetaSection>
+      )}
+
+      {/* Share */}
+      <MetaSection label="Share">
+        <div className="flex items-center gap-2 flex-wrap">
+          {(["x", "facebook", "whatsapp"] as const).map((platform) => {
+            const Icon = Icons[platform as keyof typeof Icons];
+            const labels = { x: "Share on X", facebook: "Share on Facebook", whatsapp: "Share on WhatsApp" };
+            return (
+              <Link
+                key={platform}
+                href={shareUrl(platform)}
+                aria-label={labels[platform]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+              >
+                <Icon className="size-4" />
+              </Link>
+            );
+          })}
+          <Button onClick={handleCopy} aria-label="Copy link" variant="outline" size="icon">
+            <Icons.copy className="size-4" />
+          </Button>
         </div>
-      </div>
+      </MetaSection>
+
     </aside>
   );
 }
