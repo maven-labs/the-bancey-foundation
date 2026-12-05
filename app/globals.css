@@ -250,24 +250,17 @@
     width: 100%;
   }
 }
-/* ─── Animated underline — scales from left to right on hover ───────────────── */
-/* Apply .animate-underline to the title element, wrap in a .group parent.       */
+/* ─── Animated underline — fades in under every line of multi-line text ─────── */
+/* Uses text-decoration with a colour transition: transparent → currentColor.    */
+/* Works correctly on 2+ line titles because it underlines each wrapped line.    */
+/* Apply .animate-underline to the title, wrap in a .group parent.               */
 .animate-underline {
-  position: relative;
-  display: inline;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
-.animate-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 1.5px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.group:hover .animate-underline::after {
-  transform: scaleX(1);
+.group:hover .animate-underline {
+  text-decoration-color: currentColor;
 }
