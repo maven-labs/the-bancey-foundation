@@ -255,12 +255,12 @@
 /* Works correctly on 2+ line titles because it underlines each wrapped line.    */
 /* Apply .animate-underline to the title, wrap in a .group parent.               */
 .animate-underline {
-  text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration: underline !important;
+  text-decoration-color: transparent !important;
   text-underline-offset: 3px;
   text-decoration-thickness: 1.5px;
   transition: text-decoration-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .group:hover .animate-underline {
-  text-decoration-color: currentColor;
+  text-decoration-color: currentColor !important;
 }
