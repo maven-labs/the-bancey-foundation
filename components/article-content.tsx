@@ -140,15 +140,10 @@ function InlinePhoto({
   index: number;
   onExpand: (i: number) => void;
 }) {
-  const ratio =
-    photo.width && photo.height
-      ? `${photo.width} / ${photo.height}`
-      : "16 / 9";
-
   return (
     <figure
       className="not-prose group relative my-10 cursor-pointer overflow-hidden rounded-sm bg-neutral-100"
-      style={{ aspectRatio: ratio }}
+      style={{ aspectRatio: "3 / 2" }}
       onClick={() => onExpand(index)}
     >
       <Image
@@ -178,12 +173,53 @@ function InlinePhoto({
   );
 }
 
-// ─── Left sidebar — metadata (Rothschild style) ───────────────────────────────
+// ─── Left sidebar — metadata + horizontal share (combined) ───────────────────
 
 function MetaSidebar({ article }: { article: Article }) {
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch { /* silent */ }
+  };
+
   return (
     <aside className="sticky top-24 hidden self-start lg:block">
       <div className="space-y-5">
+        {/* Author — top of sidebar */}
+        {article.author && (
+          <div>
+            <div className="flex items-center gap-2.5">
+              {article.author.photo ? (
+                <Image
+                  src={article.author.photo.url}
+                  alt={article.author.name}
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full object-cover"
+                />
+              ) : (
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[13px] font-semibold text-primary">
+                  {article.author.name[0].toUpperCase()}
+                </div>
+              )}
+              <div>
+                <p className="text-[13px] font-semibold text-neutral-900">
+                  {article.author.name}
+                </p>
+                <p className="text-[11px] text-neutral-500">{article.author.role}</p>
+              </div>
+            </div>
+            {article.author.bio && (
+              <p className="mt-3 text-[11px] leading-relaxed text-neutral-400">
+                {article.author.bio}
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="h-px bg-neutral-100" />
+
+        {/* Metadata fields */}
         <div>
           <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
             Published
@@ -218,86 +254,35 @@ function MetaSidebar({ article }: { article: Article }) {
           </div>
         )}
 
-        {article.author && (
-          <>
-            <div className="h-px bg-neutral-100" />
-            <div>
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-                Author
-              </p>
-              <div className="flex items-center gap-2.5">
-                {article.author.photo ? (
-                  <Image
-                    src={article.author.photo.url}
-                    alt={article.author.name}
-                    width={36}
-                    height={36}
-                    className="h-9 w-9 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[13px] font-semibold text-primary">
-                    {article.author.name[0].toUpperCase()}
-                  </div>
-                )}
-                <div>
-                  <p className="text-[13px] font-semibold text-neutral-900">
-                    {article.author.name}
-                  </p>
-                  <p className="text-[11px] text-neutral-500">{article.author.role}</p>
-                </div>
-              </div>
-              {article.author.bio && (
-                <p className="mt-3 text-[11px] leading-relaxed text-neutral-400">
-                  {article.author.bio}
-                </p>
-              )}
-            </div>
-          </>
-        )}
-      </div>
-    </aside>
-  );
-}
+        <div className="h-px bg-neutral-100" />
 
-// ─── Right sidebar — share ────────────────────────────────────────────────────
-
-function ShareSidebar() {
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-    } catch { /* silent */ }
-  };
-
-  const platforms = [
-    { key: "x" as const,         label: "Share on X",         icon: "x" },
-    { key: "facebook" as const,  label: "Share on Facebook",  icon: "facebook" },
-    { key: "whatsapp" as const,  label: "Share on WhatsApp",  icon: "whatsapp" },
-  ];
-
-  return (
-    <aside className="sticky top-24 hidden self-start lg:block">
-      <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
-        Share
-      </p>
-      <div className="flex flex-col gap-2">
-        {platforms.map(({ key, label, icon }) => {
-          const Icon = Icons[icon as keyof typeof Icons];
-          return (
-            <Link
-              key={key}
-              href={shareUrl(key)}
-              aria-label={label}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
-            >
-              <Icon className="size-4" />
-            </Link>
-          );
-        })}
-        <Button onClick={handleCopy} aria-label="Copy link" variant="outline" size="icon">
-          <Icons.copy className="size-4" />
-        </Button>
+        {/* Share — horizontal row of icon buttons */}
+        <div>
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+            Share
+          </p>
+          <div className="flex items-center gap-2 flex-wrap">
+            {(["x", "facebook", "whatsapp"] as const).map((platform) => {
+              const Icon = Icons[platform as keyof typeof Icons];
+              const labels = { x: "Share on X", facebook: "Share on Facebook", whatsapp: "Share on WhatsApp" };
+              return (
+                <Link
+                  key={platform}
+                  href={shareUrl(platform)}
+                  aria-label={labels[platform]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+                >
+                  <Icon className="size-4" />
+                </Link>
+              );
+            })}
+            <Button onClick={handleCopy} aria-label="Copy link" variant="outline" size="icon">
+              <Icons.copy className="size-4" />
+            </Button>
+          </div>
+        </div>
       </div>
     </aside>
   );
@@ -501,9 +486,9 @@ export default function ArticleContent({ article }: { article: Article }) {
       </div>
 
       {/* ── Three-column body — Rothschild layout ───────────────────────── */}
-      <div className="mx-auto grid max-w-5xl grid-cols-1 px-6 lg:grid-cols-[180px_minmax(0,1fr)_160px] lg:gap-x-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-x-16">
 
-        {/* LEFT — metadata (sticky) */}
+        {/* LEFT — metadata + share (sticky) */}
         <MetaSidebar article={article} />
 
         {/* CENTRE — body prose with photos woven in */}
@@ -540,8 +525,6 @@ export default function ArticleContent({ article }: { article: Article }) {
           <References references={article.references} />
         </article>
 
-        {/* RIGHT — share (sticky) */}
-        <ShareSidebar />
       </div>
 
       {/* Lightbox — rendered at root, shared across all inline photos */}
