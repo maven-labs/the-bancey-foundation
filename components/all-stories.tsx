@@ -54,9 +54,7 @@ async function AllStories() {
                         href={`/impact-stories/${article.slug}`}
                         className="after:absolute after:inset-0 after:z-10"
                       >
-                        <h4 className="font-heading font-semibold text-lg leading-tight mb-1 line-clamp-2">
-                          <span className="animate-underline pb-[2px]">{article.title}</span>
-                        </h4>
+                        <h4 className="animate-underline font-heading font-semibold text-lg leading-tight mb-1 line-clamp-2">{article.title}</h4>
                       </Link>
                       <div className="mt-auto pt-4">
                         <span className="text-sm text-muted-foreground">

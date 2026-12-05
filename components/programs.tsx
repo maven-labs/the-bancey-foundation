@@ -84,9 +84,7 @@ async function Programs() {
                   <div className="absolute inset-0 bg-linear-to-b from-black/5 via-black/20 to-black/85" />
                   <div className="absolute inset-0 flex items-end p-4 md:p-6">
                     <div className="max-w-2xl text-white">
-                      <h3 className="text-xl md:text-[1.375rem] md:leading-6 xl:text-2xl font-heading font-semibold">
-                        <span className="animate-underline pb-[2px]">{program.title}</span>
-                      </h3>
+                      <h3 className="animate-underline text-xl md:text-[1.375rem] md:leading-6 xl:text-2xl font-heading font-semibold">{program.title}</h3>
                       <p className="mt-2 text-sm md:text-base line-clamp-2">
                         {program.description}
                       </p>
