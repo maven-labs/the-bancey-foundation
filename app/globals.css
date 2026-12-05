@@ -254,13 +254,17 @@
 /* Uses text-decoration with a colour transition: transparent → currentColor.    */
 /* Works correctly on 2+ line titles because it underlines each wrapped line.    */
 /* Apply .animate-underline to the title, wrap in a .group parent.               */
+/* ─── Animated underline — grows left-to-right under every wrapped line ──────── */
+/* Uses background-image gradient trick: a 1px line that scales from 0→100%     */
+/* width via background-size transition. Works on multi-line text unlike         */
+/* text-decoration which can't animate direction.                                */
 .animate-underline {
-  text-decoration: underline !important;
-  text-decoration-color: transparent !important;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-  transition: text-decoration-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .group:hover .animate-underline {
-  text-decoration-color: currentColor !important;
+  background-size: 100% 1.5px;
 }

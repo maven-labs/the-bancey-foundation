@@ -32,7 +32,7 @@ function ArticleCard({ article }: { article: ArticleCard }) {
         <Link href={`/impact-stories/${article.slug}`}>
           <span className="absolute inset-0"></span>
           <p className="text-base xl:text-2xl leading-5 xl:leading-7.5 font-semibold line-clamp-2">
-            <span className="animate-underline">{article.title}</span>
+            <span className="animate-underline pb-[2px]">{article.title}</span>
           </p>
         </Link>
         {article.subtitle && (
