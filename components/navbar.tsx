@@ -18,49 +18,34 @@ interface NavItem {
   label: string;
   href?: string;
   children?: NavChild[];
-  featured?: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    cta: string;
-    href: string;
-  };
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Who We Are", href: "/about" },
+  { label: "About", href: "/about" },
   {
-    label: "What We Do",
-    featured: {
-      eyebrow: "What we stand for",
-      heading: "Building a more equitable world",
-      body: "The Bancey Foundation (TBF) in Ghana, Africa is a youth-led organization using storytelling, education and community impact to advance gender equity, youth empowerment, and climate resilience across communities in Africa.",
-      cta: "See all focus areas",
-      href: "/focus-areas",
-    },
+    label: "Our Work",
     children: [
       {
         label: "Gender Equity & Inclusion",
         description:
           "TBF is dedicated to dismantling barriers and fostering an environment where every individual, regardless of gender, has the opportunity to contribute and succeed.",
-        href: "gender-equality",
+        href: "/focus-areas/gender-equity",
       },
       {
-        label: "Youth Empowerment & Skill Development.",
+        label: "Youth Empowerment & Skill Development",
         description:
           "The Bancey Foundation is committed to creating equitable opportunities for young people to thrive.",
-        href: "youth-empowerment",
+        href: "/focus-areas/youth-empowerment",
       },
       {
         label: "Climate Action & Education",
         description:
           "At The Bancey Foundation (TBF), we believe that sustainable change begins with informed action.",
-        href: "climate-action",
+        href: "/focus-areas/climate-action",
       },
     ],
   },
   { label: "Impact Stories", href: "/impact-stories" },
-  // { label: "Programs", href: "/programs" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -71,7 +56,7 @@ function ChevronDown({ className }: { className?: string }) {
     <svg
       className={className}
       width="12"
-      height="12"
+      height="8"
       viewBox="0 0 12 8"
       fill="none"
       aria-hidden="true"
@@ -80,6 +65,27 @@ function ChevronDown({ className }: { className?: string }) {
         d="M1 1l5 5 5-5"
         stroke="currentColor"
         strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRight({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 8h10M9 4l4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -127,18 +133,18 @@ function HamburgerIcon() {
 
 // ─── Desktop nav link (plain) ─────────────────────────────────────────────────
 
-function DesktopLink({ item }: { item: NavItem }) {
+function DesktopLink({ item, scrolled }: { item: NavItem; scrolled: boolean }) {
   return (
     <Link
       href={item.href ?? "#"}
-      className="group flex flex-col gap-0.5 px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 text-foreground hover:text-primary"
+      className={cn(
+        "group flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors duration-200",
+        scrolled
+          ? "text-foreground hover:text-primary"
+          : "text-white hover:text-white/70",
+      )}
     >
       {item.label}
-      <span
-        className={cn(
-          "h-px w-0 group-hover:w-full transition-all duration-300 bg-white",
-        )}
-      />
     </Link>
   );
 }
@@ -148,11 +154,13 @@ function DesktopLink({ item }: { item: NavItem }) {
 function DesktopDropdown({
   item,
   isOpen,
+  scrolled,
   onOpen,
   onClose,
 }: {
   item: NavItem;
   isOpen: boolean;
+  scrolled: boolean;
   onOpen: () => void;
   onClose: () => void;
 }) {
@@ -164,7 +172,7 @@ function DesktopDropdown({
   }, [onOpen]);
 
   const handleMouseLeave = useCallback(() => {
-    closeTimer.current = setTimeout(onClose, 100);
+    closeTimer.current = setTimeout(onClose, 80);
   }, [onClose]);
 
   return (
@@ -173,98 +181,61 @@ function DesktopDropdown({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Trigger button */}
+      {/* Trigger */}
       <button
         aria-expanded={isOpen}
         aria-haspopup="true"
-        className="flex items-center gap-1.5 rounded-md px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.04em] transition-colors duration-150 text-foreground hover:text-primary"
+        className={cn(
+          "flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors duration-200",
+          scrolled
+            ? "text-foreground hover:text-primary"
+            : "text-white hover:text-white/70",
+        )}
       >
         {item.label}
         <ChevronDown
           className={cn(
-            "transition-transform duration-200",
+            "transition-transform duration-300",
             isOpen ? "rotate-180" : "rotate-0",
           )}
         />
       </button>
 
       {/*
-        Full-viewport-width panel anchored to the bottom of the fixed header.
-        "fixed left-0 right-0 top-16" makes it span the full width regardless
-        of where the trigger button sits in the layout.
-        Content is constrained by the `container` class inside.
+        Dropdown panel — slides down from beneath the header bar.
+        "fixed left-0 right-0 top-16" spans the full viewport width.
+        The slide is a translateY + opacity combo, same feel as Williams F1.
       */}
       <div
         aria-hidden={!isOpen}
-        className={cn(
-          "fixed left-0 right-0 top-16 z-30",
-          // White panel, 2px primary top border — obama.org style
-          "bg-white border-t-2 border-primary shadow-2xl",
-          // Fade + slide in
-          "transition-all duration-200 ease-out",
-          isOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-2 pointer-events-none",
-        )}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        className={cn(
+          "fixed left-0 right-0 top-16 z-40",
+          "bg-white shadow-xl",
+          "transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
+          isOpen
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-3 pointer-events-none",
+        )}
       >
-        <div className="container py-12">
-          {/*
-            Two-column grid:
-            Left  → featured editorial block (obama.org style)
-            Right → 3-column link grid
-          */}
-          <div className="grid grid-cols-[280px_1fr] gap-16">
-            {/* Left: featured block */}
-            {item.featured && (
-              <div className="flex flex-col justify-between border-r border-border pr-12">
-                <div>
-                  <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                    {item.featured.eyebrow}
-                  </p>
-                  <h2 className="mb-4 text-[22px] font-bold leading-tight tracking-tight text-foreground">
-                    {item.featured.heading}
-                  </h2>
-                  <p className="text-[13px] leading-relaxed text-muted-foreground">
-                    {item.featured.body}
-                  </p>
-                </div>
-                {/* <Link
-                  href={item.featured.href}
-                  tabIndex={isOpen ? 0 : -1}
-                  onClick={onClose}
-                  className="group mt-8 inline-flex items-center gap-2 text-[13px] font-bold text-primary"
-                >
-                  {item.featured.cta}
-                  <span className="transition-transform duration-200 group-hover:translate-x-1">
-                    →
-                  </span>
-                </Link> */}
-              </div>
-            )}
-
-            <div className="grid grid-cols-3 gap-x-8 gap-y-1 content-start">
-              {item.children?.map((child) => (
-                <Link
-                  key={child.href}
-                  href={`/focus-areas/${child.href}`}
-                  tabIndex={isOpen ? 0 : -1}
-                  onClick={onClose}
-                  className="group -mx-4 flex flex-col gap-1 rounded-none px-4 py-4 transition-colors duration-150 hover:bg-muted"
-                >
-                  <span className="flex items-center gap-2 text-sm font-bold text-primary transition-colors duration-150">
-                    {child.label}
-                    <span className="-translate-x-1 text-sm text-primary opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100">
-                      →
-                    </span>
-                  </span>
-                  <span className="text-sm leading-snug text-muted-foreground">
-                    {child.description}
-                  </span>
-                </Link>
-              ))}
-            </div>
+        <div className="container py-10">
+          {/* Single-col: large left-aligned links — Williams F1 style */}
+          <div className="divide-y divide-border">
+            {item.children?.map((child) => (
+              <Link
+                key={child.href}
+                href={child.href}
+                tabIndex={isOpen ? 0 : -1}
+                onClick={onClose}
+                className="group flex items-center justify-between gap-6 py-5 transition-colors duration-200"
+              >
+                <span className="font-heading text-[2rem] font-normal leading-tight tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary">
+                  {child.label}
+                </span>
+                <ArrowRight className="shrink-0 text-primary opacity-0 -translate-x-2 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
+              </Link>
+            ))}
           </div>
         </div>
       </div>
@@ -283,7 +254,6 @@ function MobilePanel({
 }) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  // Lock body scroll
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -291,7 +261,6 @@ function MobilePanel({
     };
   }, [open]);
 
-  // Close on Escape
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -307,51 +276,47 @@ function MobilePanel({
         aria-hidden="true"
         onClick={onClose}
         className={cn(
-          "fixed inset-0 z-30 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
           open
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none",
         )}
       />
 
-      {/* Slide-in panel */}
+      {/* Slide-in panel from right */}
       <div
         id="mobile-nav"
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
         className={cn(
-          // Slides in from the right
-          "fixed right-0 top-0 bottom-0 z-40 flex w-full flex-col bg-white shadow-2xl",
-          "transition-transform duration-280 ease-[cubic-bezier(0.32,0,0.15,1)] lg:hidden",
+          "fixed right-0 top-0 bottom-0 z-50 flex w-full max-w-sm flex-col bg-white shadow-2xl lg:hidden",
+          "transition-transform duration-300 ease-[cubic-bezier(0.32,0,0.15,1)]",
           open ? "translate-x-0" : "translate-x-full",
         )}
       >
         {/* Panel header */}
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-neutral-100 px-6">
-          <Link
-            href="/"
-            onClick={onClose}
-            className="flex items-center gap-2 font-bold text-foreground"
-          >
+          <Link href="/" onClick={onClose}>
             <Image
-              src="/logoipsum-404.svg"
+              src="/images/tbf-logo.svg"
               alt="The Bancey Foundation"
               className="h-8 w-auto"
               width={256}
               height={128}
             />
+            <span className="sr-only">The Bancey Foundation</span>
           </Link>
           <button
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-md text-foreground transition-colors hover:bg-neutral-100"
+            className="flex h-9 w-9 items-center justify-center text-foreground transition-colors hover:text-primary"
           >
             <CloseIcon />
           </button>
         </div>
 
-        {/* Scrollable link list */}
+        {/* Scrollable links */}
         <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto">
           <ul>
             {NAV_ITEMS.map((item) => {
@@ -362,7 +327,6 @@ function MobilePanel({
                 <li key={item.label} className="border-b border-neutral-100">
                   {hasChildren ? (
                     <>
-                      {/* Accordion trigger */}
                       <button
                         onClick={() =>
                           setExpanded(isExpanded ? null : item.label)
@@ -370,7 +334,7 @@ function MobilePanel({
                         aria-expanded={isExpanded}
                         className="flex w-full items-center justify-between px-6 py-5 text-left"
                       >
-                        <span className="text-lg font-medium tracking-tight text-foreground">
+                        <span className="text-lg font-semibold tracking-tight text-foreground">
                           {item.label}
                         </span>
                         <ChevronDown
@@ -381,11 +345,6 @@ function MobilePanel({
                         />
                       </button>
 
-                      {/*
-                        Accordion body.
-                        max-height trick: we animate from 0 → a large enough value.
-                        opacity also transitions for a smoother feel.
-                      */}
                       <div
                         className={cn(
                           "overflow-hidden bg-neutral-50 transition-all duration-300 ease-out",
@@ -400,29 +359,20 @@ function MobilePanel({
                               <Link
                                 href={child.href}
                                 onClick={onClose}
-                                className="group flex flex-col gap-1 px-8 py-4 transition-colors hover:bg-white"
+                                className="group flex items-center justify-between gap-4 px-8 py-4 transition-colors hover:bg-white"
                               >
-                                <span className="text-[15px] font-bold text-foreground transition-colors group-hover:text-primary">
-                                  {child.label}
-                                </span>
-                                <span className="text-[12px] leading-snug text-muted-foreground">
-                                  {child.description}
-                                </span>
+                                <div className="flex flex-col gap-1">
+                                  <span className="text-[15px] font-bold text-foreground transition-colors group-hover:text-primary">
+                                    {child.label}
+                                  </span>
+                                  <span className="text-xs leading-snug text-muted-foreground">
+                                    {child.description}
+                                  </span>
+                                </div>
+                                <ArrowRight className="shrink-0 text-primary opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
                               </Link>
                             </li>
                           ))}
-
-                          {/* {item.featured && (
-                            <li className="border-t border-neutral-100 px-8 py-4">
-                              <Link
-                                href={item.featured.href}
-                                onClick={onClose}
-                                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-primary"
-                              >
-                                {item.featured.cta} →
-                              </Link>
-                            </li>
-                          )} */}
                         </ul>
                       </div>
                     </>
@@ -430,9 +380,10 @@ function MobilePanel({
                     <Link
                       href={item.href ?? "#"}
                       onClick={onClose}
-                      className="flex items-center px-6 py-5 text-lg font-medium tracking-tight text-foreground transition-colors hover:text-primary"
+                      className="group flex items-center justify-between px-6 py-5 text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
                     >
                       {item.label}
+                      <ArrowRight className="shrink-0 text-primary opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
                     </Link>
                   )}
                 </li>
@@ -463,21 +414,32 @@ function MobilePanel({
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // On non-hero pages (white background) start in light mode immediately.
+  // On the homepage (which has a full-bleed dark hero) start transparent.
+  const [scrolled, setScrolled] = useState(false);
 
-  const handleOpen = useCallback((label: string) => {
-    setOpenDropdown(label);
+  useEffect(() => {
+    // All pages have an image header — always start transparent, go light on scroll.
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClose = useCallback(() => {
-    setOpenDropdown(null);
-  }, []);
+  const handleOpen = useCallback((label: string) => setOpenDropdown(label), []);
+  const handleClose = useCallback(() => setOpenDropdown(null), []);
+
+  // Nav is "light" (white bg) when scrolled OR dropdown is open
+  const isLight = scrolled || !!openDropdown || mobileOpen;
 
   return (
     <>
       <header
         className={cn(
-          "relative h-16 transition-colors duration-200",
-          openDropdown ? "bg-white shadow-sm" : "bg-transparent",
+          // Fixed so it stays over the hero
+          "fixed top-0 left-0 right-0 z-30 h-16",
+          "transition-all duration-300 ease-out",
+          isLight ? "bg-white shadow-sm" : "bg-transparent",
         )}
       >
         <div className="container h-full">
@@ -485,19 +447,23 @@ export default function Navbar() {
             aria-label="Main navigation"
             className="flex h-full items-center justify-between"
           >
-            {/* Logo */}
+            {/* Logo — swap to white variant when transparent */}
             <Link href="/" className="flex items-center gap-2">
               <Image
                 src="/images/tbf-logo.svg"
                 alt="The Bancey Foundation"
-                className="h-8 w-auto"
+                className={cn(
+                  "h-8 w-auto transition-all duration-300",
+                  // When nav is transparent over dark hero, invert the logo so it shows white
+                  !isLight && "brightness-0 invert",
+                )}
                 width={256}
                 height={128}
               />
               <span className="sr-only">The Bancey Foundation</span>
             </Link>
 
-            {/* Desktop: links + CTA */}
+            {/* Desktop links + CTA */}
             <div className="hidden items-center gap-1 lg:flex">
               {NAV_ITEMS.map((item) =>
                 item.children ? (
@@ -505,11 +471,16 @@ export default function Navbar() {
                     key={item.label}
                     item={item}
                     isOpen={openDropdown === item.label}
+                    scrolled={isLight}
                     onOpen={() => handleOpen(item.label)}
                     onClose={handleClose}
                   />
                 ) : (
-                  <DesktopLink key={item.label} item={item} />
+                  <DesktopLink
+                    key={item.label}
+                    item={item}
+                    scrolled={isLight}
+                  />
                 ),
               )}
 
@@ -517,26 +488,35 @@ export default function Navbar() {
                 href="/donate"
                 className={cn(
                   buttonVariants({ variant: "default", size: "lg" }),
-                  "ml-4 px-8",
+                  "ml-6 px-8",
+                  // When transparent, use an outline style so it reads on dark hero
+                  !isLight &&
+                    "bg-white text-foreground hover:bg-primary hover:text-white",
                 )}
               >
                 Donate
               </Link>
             </div>
 
-            {/* Mobile: hamburger */}
+            {/* Mobile hamburger */}
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="flex h-10 w-10 items-center justify-center rounded-md transition-colors lg:hidden text-foreground hover:bg-neutral-100"
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-md transition-colors lg:hidden",
+                isLight
+                  ? "text-foreground hover:bg-neutral-100"
+                  : "text-white hover:bg-white/10",
+              )}
             >
               <HamburgerIcon />
             </button>
           </nav>
         </div>
       </header>
+
       <MobilePanel open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
   );

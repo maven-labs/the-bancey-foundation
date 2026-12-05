@@ -53,9 +53,9 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.5587 0.122 246.61);
+  --primary: #007fff;
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.553 0.12 158.26);
+  --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
@@ -79,7 +79,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.14837 0.08373 270.067);
 }
 
 .dark {
@@ -123,6 +123,7 @@
 
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden;
   }
 
   .container {
@@ -184,11 +185,11 @@
   }
 
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-[#ade3fb] text-[#5498DC];
   }
 
   ::-moz-selection {
-    @apply bg-primary text-primary-foreground;
+    @apply bg-[#ade3fb] text-[#5498DC];
   }
 
   /* Hide scrollbar for Chrome, Safari and Opera */
@@ -237,4 +238,22 @@
   html {
     @apply font-body;
   }
+}
+
+/* ─── Hero slider progress bar animation ────────────────────────────────────── */
+/* Used by HeroSlider.tsx — the animKey trick remounts the span to restart it.  */
+@keyframes heroIndicatorFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+/* ─── Animated underline — fades in under every line of multi-line text ─────── */
+/* Uses text-decoration with a colour transition: transparent → currentColor.    */
+/* Works correctly on 2+ line titles because it underlines each wrapped line.    */
+/* Apply .animate-underline to the title, wrap in a .group parent.               */
+.group:hover .animate-underline {
+  text-decoration: underline;
 }

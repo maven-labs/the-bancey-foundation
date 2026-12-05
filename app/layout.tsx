@@ -1,18 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Barlow,
-  Barlow_Semi_Condensed,
-  DM_Sans,
-  Geist,
-  Geist_Mono,
-  Ledger,
-  Libre_Baskerville,
-  Sofia_Sans,
-  Sofia_Sans_Condensed,
-  Syne,
-  Figtree,
-  Hanken_Grotesk,
-} from "next/font/google";
+import { Hanken_Grotesk, Wittgenstein } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/navbar";
@@ -29,24 +16,25 @@ import { cn } from "@/lib/utils";
 //   variable: "--font-heading",
 // });
 const fontHeading = localFont({
-  src: [
-    // {
-    //   path: "../public/fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Light.woff2",
-    //   weight: "300",
-    // },
-    {
-      path: "../public/fonts/gascogne-serial-regular.ttf",
-      weight: "400",
-    },
-    // {
-    //   path: "../public/fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Medium.woff2",
-    //   weight: "500",
-    // },
-    // {
-    //   path: "../public/fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Bold.woff2",
-    //   weight: "700",
-    // },
-  ],
+  src: "../public/fonts/Arizona-FlareABCArizonaFlare-Light.woff2",
+  // src: [
+  // {
+  //   path: "../public/fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Light.woff2",
+  //   weight: "300",
+  // },
+  // {
+  //   path: "../public/fonts/gascogne-serial-regular.ttf",
+  //   weight: "400",
+  // },
+  // {
+  //   path: "../public/fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Medium.woff2",
+  //   weight: "500",
+  // },
+  // {
+  //   path: "../public/fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Bold.woff2",
+  //   weight: "700",
+  // },
+  // ],
   variable: "--font-heading",
 });
 
@@ -58,7 +46,8 @@ const hankenGrotesk = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   title: "The Bancey Foundation",
-  description: "",
+  description:
+    "The Bancey Foundation is a Ghana-based charity committed to empowering communities through education, clean water, mentorship, and sustainable development.",
 };
 
 export default function RootLayout({

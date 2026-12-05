@@ -34,7 +34,7 @@ async function getData(): Promise<Slide[]> {
   });
 
   const json = await res.json();
-  return json.data.homeSlides;
+  return json.data?.homeSlides ?? [];
 }
 
 async function Hero() {

@@ -237,22 +237,22 @@ function HeroSlider({ slides }: { slides: Slide[] }) {
           <div className="flex shrink-0 items-center gap-2">
             <Button
               type="button"
-              variant="ghost"
-              size="icon"
+              variant="secondary"
+              size="icon-sm"
               aria-label="Previous slide"
               onClick={goPrev}
-              className="text-white hover:bg-transparent hover:text-white"
+              className="text-white bg-transparent hover:text-foreground"
             >
               <Icons.chevronLeft />
             </Button>
             <Button
               type="button"
-              variant="ghost"
-              size="icon"
+              variant="secondary"
+              size="icon-sm"
               aria-label={isPaused ? "Play slideshow" : "Pause slideshow"}
               aria-pressed={isPaused}
               onClick={togglePause}
-              className="text-white hover:bg-transparent hover:text-white"
+              className="text-white bg-transparent hover:text-foreground"
             >
               <PauseIcon className={isPaused ? "fill-white" : undefined} />
             </Button>
@@ -262,7 +262,7 @@ function HeroSlider({ slides }: { slides: Slide[] }) {
               size="icon"
               aria-label="Next slide"
               onClick={goNext}
-              className="text-white hover:bg-transparent hover:text-white"
+              className="text-white bg-transparent hover:text-foreground"
             >
               <Icons.chevronRight />
             </Button>

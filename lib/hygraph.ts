@@ -48,45 +48,17 @@ async function hygraph<T>(
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-//
-// Mirror your Hygraph content model here.
-// Field names must match exactly what you've created in Hygraph.
-//
-// Required fields on your "Article" model:
-//   slug          — Single line text, unique index
-//   title         — Single line text
-//   subtitle      — Single line text
-//   category      — Single line text  (e.g. "Clean Water")
-//   location      — Single line text  (e.g. "Domeabra, Ghana") — optional
-//   readingTime   — Integer
-//   publishedAt   — DateTime (Hygraph system field, always available)
-//   heroImage     — Asset
-//   body          — Rich Text
-//   pullQuotes    — Component (repeater), max 2:
-//                     text   — Single line text
-//                     source — Single line text
-//   photoGallery  — Asset (allow multiple)
-//   references    — Component (repeater):
-//                     number — Integer
-//                     text   — Single line text (rich citation text)
-//                     url    — Single line text (optional link)
-//   author        — Relation → Author model:
-//                     name   — Single line text
-//                     role   — Single line text
-//                     bio    — Single line text
-//                     photo  — Asset
-//                     initials — Single line text
 
 export interface HygraphAsset {
   url: string;
   width: number;
   height: number;
-  alt?: string;   // add a custom "alt" field to your Asset model, or handle below
+  alt?: string;
 }
 
 export interface HygraphRichText {
-  raw: Record<string, unknown>; // AST for @hygraph/rich-text-react-renderer
-  text: string;                  // plain text fallback / reading-time calc
+  raw: Record<string, unknown>;
+  text: string;
 }
 
 export interface PullQuote {
@@ -103,24 +75,25 @@ export interface Reference {
 export interface Author {
   name: string;
   role: string;
-  bio: string;
+  bio?: string;
   photo?: HygraphAsset;
 }
 
 export interface Article {
   slug: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   category: string;
-  location?: string;
-  // readingTime: number;
-  publishedOn: string;         // ISO string
+  publishedOn: string;
   heroImage: HygraphAsset;
   body: HygraphRichText;
-  // pullQuotes: PullQuote[];    // max 2
-  photoGallery: HygraphAsset[];
-  // references: Reference[];
-  author: Author;
+  author?: Author;
+  // Optional — add to Hygraph schema to enable
+  location?: string;
+  readingTime?: number;
+  pullQuotes?: PullQuote[];
+  photoGallery?: HygraphAsset[];
+  references?: Reference[];
 }
 
 // ─── Queries ──────────────────────────────────────────────────────────────────
@@ -132,8 +105,7 @@ const ARTICLE_FRAGMENT = /* GraphQL */ `
     subtitle
     category
     location
-    readingTime
-    publishedAt
+    publishedOn
     heroImage {
       url
       width
@@ -143,31 +115,22 @@ const ARTICLE_FRAGMENT = /* GraphQL */ `
       raw
       text
     }
-    pullQuotes {
-      text
-      source
-    }
     photoGallery {
       url
       width
       height
     }
-    references {
-      number
-      text
-      url
-    }
     author {
       name
       role
       bio
-      initials
       photo {
         url
         width
         height
       }
     }
+    publishedOn
   }
 `;
 
@@ -208,4 +171,151 @@ export async function getAllArticleSlugs(): Promise<string[]> {
     3600, // slugs change rarely — cache for 1 hour
   );
   return data.articles.map((a) => a.slug);
+}
+// ─── Article listing (cards) ──────────────────────────────────────────────────
+
+export interface ArticleCard {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  category: string;
+  publishedOn: string;
+  heroImage: HygraphAsset;
+}
+
+const GET_ARTICLES = /* GraphQL */ `
+  query GetArticles($first: Int) {
+    articles(first: $first, orderBy: publishedOn_DESC) {
+      slug
+      title
+      subtitle
+      category
+      publishedOn
+      heroImage {
+        url
+        width
+        height
+      }
+    }
+  }
+`;
+
+export async function getArticles(first = 20): Promise<ArticleCard[]> {
+  const data = await hygraph<{ articles: ArticleCard[] }>(
+    GET_ARTICLES,
+    { first },
+    60,
+  );
+  return data.articles;
+}
+
+// ─── Gallery assets ───────────────────────────────────────────────────────────
+// Tag images with "gallery" in Hygraph Assets to include them here.
+
+export interface GalleryAsset {
+  id: string;
+  url: string;
+  width: number;
+  height: number;
+  fileName: string;
+  alt?: string;
+}
+
+const GET_GALLERY_ASSETS = /* GraphQL */ `
+  query GetGalleryAssets {
+    assets(where: { tags_contains_some: ["gallery"] }, first: 50) {
+      id
+      url
+      width
+      height
+      fileName
+      alt
+    }
+  }
+`;
+
+export async function getGalleryAssets(): Promise<GalleryAsset[]> {
+  const data = await hygraph<{ assets: GalleryAsset[] }>(
+    GET_GALLERY_ASSETS,
+    {},
+    3600,
+  );
+  return data.assets;
+}
+
+// ─── Programs ─────────────────────────────────────────────────────────────────
+
+export interface Program {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  image: {
+    url: string;
+    width: number;
+    height: number;
+  };
+}
+
+const GET_PROGRAMS = /* GraphQL */ `
+  query GetPrograms {
+    programs(first: 50) {
+      # id
+      # slug
+      title
+      description
+      image {
+        url
+        width
+        height
+      }
+    }
+  }
+`;
+
+export async function getPrograms(): Promise<Program[]> {
+  const data = await hygraph<{ programs: Program[] }>(GET_PROGRAMS, {}, 60);
+  return data.programs;
+}
+
+const GET_PROGRAM = /* GraphQL */ `
+  query GetProgram($slug: String!) {
+    program(where: { slug: $slug }) {
+      id
+      slug
+      title
+      description
+      image {
+        url
+        width
+        height
+      }
+    }
+  }
+`;
+
+export async function getProgramBySlug(slug: string): Promise<Program | null> {
+  const data = await hygraph<{ program: Program | null }>(
+    GET_PROGRAM,
+    { slug },
+    60,
+  );
+  return data.program;
+}
+
+const GET_ALL_PROGRAM_SLUGS = /* GraphQL */ `
+  query GetAllProgramSlugs {
+    programs(first: 500) {
+      slug
+    }
+  }
+`;
+
+export async function getAllProgramSlugs(): Promise<string[]> {
+  const data = await hygraph<{ programs: { slug: string }[] }>(
+    GET_ALL_PROGRAM_SLUGS,
+    {},
+    3600,
+  );
+  return data.programs.map((p) => p.slug);
 }
