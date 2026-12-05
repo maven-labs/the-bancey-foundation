@@ -1,3 +1,4 @@
+import { SOCIAL } from "@/lib/contact";
 import { Icons } from "./ui/icons";
 import Link from "next/link";
 
@@ -29,7 +30,9 @@ function GeneralEnquiries() {
                   <ul className="flex gap-x-4 mt-3">
                     <li className="group relative size-8 grid place-items-center rounded-sm hover:bg-muted">
                       <Link
-                        href=""
+                        href={SOCIAL.facebook.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="[&>svg]:group-hover:text-primary"
                       >
                         <span className="absolute inset-0"></span>
@@ -38,7 +41,9 @@ function GeneralEnquiries() {
                     </li>
                     <li className="group relative size-8 grid place-items-center rounded-sm hover:bg-muted">
                       <Link
-                        href=""
+                        href={SOCIAL.instagram.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="[&>svg]:group-hover:text-primary"
                       >
                         <span className="absolute inset-0"></span>
@@ -47,7 +52,9 @@ function GeneralEnquiries() {
                     </li>
                     <li className="group relative size-8 grid place-items-center rounded-sm hover:bg-muted">
                       <Link
-                        href=""
+                        href={SOCIAL.x.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="[&>svg]:group-hover:text-primary"
                       >
                         <span className="absolute inset-0"></span>
@@ -56,7 +63,9 @@ function GeneralEnquiries() {
                     </li>
                     <li className="group relative size-8 grid place-items-center rounded-sm hover:bg-muted">
                       <Link
-                        href=""
+                        href={SOCIAL.linkedin.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="[&>svg]:group-hover:text-primary"
                       >
                         <span className="absolute inset-0"></span>
