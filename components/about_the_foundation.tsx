@@ -6,7 +6,7 @@ function AboutTheFoundation() {
       <div className="py-6 md:py-8 lg:py-12">
         <div className="container max-w-3xl">
           <div className="flex flex-col">
-            <h4 className="leading-tight text-lg md:text-xl xl:text-2xl font-semibold">
+            <h4 className="leading-tight text-base lg:text-lg">
               TBF is an organization dedicated to creating positive change
               through education, climate action and social innovation.
             </h4>

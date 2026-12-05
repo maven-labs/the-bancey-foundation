@@ -1,17 +1,19 @@
 import {
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  MapPin,
-  Menu,
-  Pause,
-  Play,
-} from "lucide-react";
+  RiArrowLeftSLine,
+  RiArrowRightFill,
+  RiArrowRightSLine,
+  RiFileCopyLine,
+  RiMapPinLine,
+  RiMenu3Line,
+  RiPauseFill,
+  RiPlayFill,
+} from "@remixicon/react";
 
 export const Icons = {
-  chevronLeft: ChevronLeft,
-  chevronRight: ChevronRight,
-  copy: Copy,
+  arrowRight: RiArrowRightFill,
+  chevronLeft: RiArrowLeftSLine,
+  chevronRight: RiArrowRightSLine,
+  copy: RiFileCopyLine,
   logo: ({ ...props }) => (
     <svg
       width="158"
@@ -100,10 +102,10 @@ export const Icons = {
       />
     </svg>
   ),
-  location: MapPin,
-  menu: Menu,
-  pause: Pause,
-  play: Play,
+  location: RiMapPinLine,
+  menu: RiMenu3Line,
+  pause: RiPauseFill,
+  play: RiPlayFill,
   threads: ({ ...props }) => (
     <svg
       xmlns="http://www.w3.org/2000/svg"

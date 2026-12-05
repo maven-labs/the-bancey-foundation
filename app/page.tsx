@@ -1,5 +1,5 @@
 import AboutUs from "@/components/about-us";
-import Gallery from "@/components/gallery";
+// import Gallery from "@/components/gallery";
 import FocusAreas from "@/components/focus-areas";
 import Hero from "@/components/hero";
 import Stories from "@/components/stories";
@@ -56,7 +56,7 @@ Register now
 This is one of your biggest conversion opportunities. */}
       <Programs />
       <Stories />
-      <Gallery />
+      {/* <Gallery /> */}
       {/* Get Involved
 
 I would create this.

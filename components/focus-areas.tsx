@@ -35,7 +35,7 @@ async function getData() {
     }),
   });
   const json = await res.json();
-  return json.data.focusAreas;
+  return json.data?.focusAreas ?? [];
 }
 
 async function FocusAreas() {

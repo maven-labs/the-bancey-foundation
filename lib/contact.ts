@@ -2,14 +2,9 @@
 // Single source of truth for all contact info used across the site.
 // Update here and it propagates everywhere.
 
-export const TBF_PHONE_PRIMARY = "+233 545 033 909";
-export const TBF_PHONE_PRIMARY_HREF = "tel:+233545033909";
-
-export const TBF_PHONE_SECONDARY = "+233 240 000 000"; // TODO: confirm real number with Wunnam
-export const TBF_PHONE_SECONDARY_HREF = "tel:+233240000000";
+export const TBF_PHONE_NUMBERS = { primary: "+233 545 033 909", secondary: "+233 240 000 000" }; // TODO: confirm real numbers with Wunnam
 
 export const TBF_EMAIL = "contact@thebanceyfoundation.org";
-export const TBF_EMAIL_HREF = `mailto:${TBF_EMAIL}`;
 
 // ─── Social ───────────────────────────────────────────────────────────────────
 // TODO: replace placeholder URLs with real TBF profile links

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import PageHeader from "@/components/ui/page-header";
 
 type FocusAreaDetailProps = {
@@ -58,6 +59,8 @@ async function FocusAreaDetail({ params }: FocusAreaDetailProps) {
   const { slug } = await params;
 
   const data = await getFocusArea(slug);
+
+  if (!data) notFound();
 
   return (
     <>
@@ -155,6 +158,7 @@ function SectionBlock({ heading, body, listItems }: any) {
 }
 
 function ImageBlock({ image, caption }: any) {
+  if (!image?.url) return null;
   return (
     <figure className="my-12">
       <img

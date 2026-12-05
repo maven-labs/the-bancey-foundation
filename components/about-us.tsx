@@ -1,27 +1,28 @@
 import Link from "next/link";
-import { Button, buttonVariants } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import SectionHeader from "./ui/section-header";
 import Image from "next/image";
+import { Icons } from "./ui/icons";
 
 function AboutUs() {
   return (
     <section>
-      {/* <div className="py-6 md:py-8 lg:py-12"> */}
       <div className="py-12 lg:py-20 xl:py-28">
         <div className="container">
           <SectionHeader title="The Foundation" />
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-34">
-            <div className="block flex-1">
-              <div className="aspect-video">
-                <img
-                  src="https://media.carnegie.org/filer_public_thumbnails/filer_public/95/29/95295d4b-e5e4-4d07-9983-c63d97fbc4ad/2025-americorps-seniors-workforce.jpg__810x540_q85_crop_subsampling-2_upscale.jpg"
-                  alt=""
-                  width={1024}
-                  height={768}
-                  className="w-full h-full object-center object-cover"
-                />
-              </div>
+            {/* Image */}
+            <div className="relative flex-1 aspect-video overflow-hidden">
+              <Image
+                src="https://eu-west-2.graphassets.com/cmh9c5mp1008u01upato95unp/cmwn9ecwyq1l206mec3or4h50"
+                alt="A young woman empowered through The Bancey Foundation programmes"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-center"
+              />
             </div>
+
+            {/* Text */}
             <div className="block flex-1">
               <p className="text-base lg:text-lg">
                 The Bancey Foundation (TBF) is an organization dedicated to
@@ -36,13 +37,14 @@ function AboutUs() {
               </p>
               <div className="mt-6">
                 <Link
-                  href="about"
+                  href="/about"
                   className={buttonVariants({
                     variant: "link",
                     size: "lg",
                   })}
                 >
                   Learn More
+                  <Icons.arrowRight className="hidden group-hover:inline-block" />
                 </Link>
               </div>
             </div>

@@ -72,8 +72,19 @@ function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
         aria-label="Close"
         className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/25"
       >
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 18 18"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M1 1l16 16M17 1L1 17"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
         </svg>
       </button>
 
@@ -84,21 +95,51 @@ function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
       {photos.length > 1 && (
         <>
           <button
-            onClick={(e) => { e.stopPropagation(); prev(); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
             aria-label="Previous photo"
             className="absolute left-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/25"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M10 2L4 8l6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 2L4 8l6 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
           <button
-            onClick={(e) => { e.stopPropagation(); next(); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
             aria-label="Next photo"
             className="absolute right-4 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/25"
           >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 2l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 2l6 6-6 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
         </>
@@ -142,7 +183,7 @@ function InlinePhoto({
 }) {
   return (
     <figure
-      className="not-prose group relative my-10 cursor-pointer overflow-hidden rounded-sm bg-neutral-100"
+      className="not-prose group relative my-10 cursor-pointer overflow-hidden rounded-[4px] bg-neutral-100"
       style={{ aspectRatio: "3 / 2" }}
       onClick={() => onExpand(index)}
     >
@@ -155,11 +196,20 @@ function InlinePhoto({
       />
       {/* Expand icon */}
       <button
-        onClick={(e) => { e.stopPropagation(); onExpand(index); }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onExpand(index);
+        }}
         aria-label="View full size"
         className="absolute right-3 top-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100"
       >
-        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d="M8.5 1H13v4.5M13 1l-5.5 5.5M5.5 13H1V8.5M1 13l5.5-5.5"
             stroke="currentColor"
@@ -175,11 +225,17 @@ function InlinePhoto({
 
 // ─── Left sidebar — metadata + horizontal share (combined) ───────────────────
 
-// Each metadata section sits below a thick primary-coloured top border.
-function MetaSection({ label, children }: { label: string; children: React.ReactNode }) {
+// Each metadata section sits below a thick foreground-coloured top border.
+function MetaSection({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="border-t-2 border-primary pt-4 pb-6">
-      <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-400">
+    <div className="first:pt-0 pt-4 pb-6">
+      <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground">
         {label}
       </p>
       {children}
@@ -191,11 +247,49 @@ function MetaSidebar({ article }: { article: Article }) {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-    } catch { /* silent */ }
+    } catch {
+      /* silent */
+    }
   };
 
   return (
-    <aside className="sticky top-24 hidden self-start lg:block">
+    <aside className="sticky top-24 hidden self-start lg:block divide-y-2 divide-foreground">
+      <div className="flex flex-col space-y-0">
+        {/* Published */}
+        <MetaSection label="Published">
+          <time
+            dateTime={article.publishedOn}
+            className="text-[13px] font-medium text-neutral-700"
+          >
+            {formatDate(article.publishedOn)}
+          </time>
+        </MetaSection>
+
+        {/* Category */}
+        <MetaSection label="Category">
+          <p className="text-[13px] font-medium text-neutral-700">
+            {article.category}
+          </p>
+        </MetaSection>
+
+        {/* Location — optional */}
+        {article.location && (
+          <MetaSection label="Location">
+            <p className="text-[13px] font-medium text-neutral-700">
+              {article.location}
+            </p>
+          </MetaSection>
+        )}
+
+        {/* Reading time — optional */}
+        {article.readingTime && (
+          <MetaSection label="Read length">
+            <p className="text-[13px] font-medium text-neutral-700">
+              {article.readingTime} min
+            </p>
+          </MetaSection>
+        )}
+      </div>
 
       {/* Authored by */}
       {article.author && (
@@ -218,7 +312,9 @@ function MetaSidebar({ article }: { article: Article }) {
               <p className="text-[13px] font-semibold text-neutral-900">
                 {article.author.name}
               </p>
-              <p className="text-[11px] text-neutral-500">{article.author.role}</p>
+              <p className="text-[11px] text-neutral-500">
+                {article.author.role}
+              </p>
             </div>
           </div>
           {article.author.bio && (
@@ -229,38 +325,16 @@ function MetaSidebar({ article }: { article: Article }) {
         </MetaSection>
       )}
 
-      {/* Published */}
-      <MetaSection label="Published">
-        <time dateTime={article.publishedOn} className="text-[13px] font-medium text-neutral-700">
-          {formatDate(article.publishedOn)}
-        </time>
-      </MetaSection>
-
-      {/* Category */}
-      <MetaSection label="Category">
-        <p className="text-[13px] font-medium text-neutral-700">{article.category}</p>
-      </MetaSection>
-
-      {/* Location — optional */}
-      {article.location && (
-        <MetaSection label="Location">
-          <p className="text-[13px] font-medium text-neutral-700">{article.location}</p>
-        </MetaSection>
-      )}
-
-      {/* Reading time — optional */}
-      {article.readingTime && (
-        <MetaSection label="Read length">
-          <p className="text-[13px] font-medium text-neutral-700">{article.readingTime} min</p>
-        </MetaSection>
-      )}
-
       {/* Share */}
       <MetaSection label="Share">
         <div className="flex items-center gap-2 flex-wrap">
           {(["x", "facebook", "whatsapp"] as const).map((platform) => {
             const Icon = Icons[platform as keyof typeof Icons];
-            const labels = { x: "Share on X", facebook: "Share on Facebook", whatsapp: "Share on WhatsApp" };
+            const labels = {
+              x: "Share on X",
+              facebook: "Share on Facebook",
+              whatsapp: "Share on WhatsApp",
+            };
             return (
               <Link
                 key={platform}
@@ -268,18 +342,24 @@ function MetaSidebar({ article }: { article: Article }) {
                 aria-label={labels[platform]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "icon" }),
+                )}
               >
                 <Icon className="size-4" />
               </Link>
             );
           })}
-          <Button onClick={handleCopy} aria-label="Copy link" variant="outline" size="icon">
+          <Button
+            onClick={handleCopy}
+            aria-label="Copy link"
+            variant="outline"
+            size="icon"
+          >
             <Icons.copy className="size-4" />
           </Button>
         </div>
       </MetaSection>
-
     </aside>
   );
 }
@@ -360,7 +440,9 @@ function References({ references }: { references: Article["references"] }) {
 
 const richTextRenderers = {
   p: ({ children }: { children: React.ReactNode }) => (
-    <p className="mb-6 text-[17px] font-light leading-[1.8] text-neutral-800">{children}</p>
+    <p className="mb-6 text-[17px] font-light leading-[1.8] text-neutral-800">
+      {children}
+    </p>
   ),
   h2: ({ children }: { children: React.ReactNode }) => (
     <h2
@@ -404,14 +486,32 @@ const richTextRenderers = {
   li: ({ children }: { children: React.ReactNode }) => (
     <li className="pl-1">{children}</li>
   ),
-  img: ({ src, altText, width, height }: { src?: string; altText?: string; width?: number; height?: number }) =>
+  img: ({
+    src,
+    altText,
+    width,
+    height,
+  }: {
+    src?: string;
+    altText?: string;
+    width?: number;
+    height?: number;
+  }) =>
     src ? (
       <figure className="not-prose my-10">
         <div className="relative overflow-hidden rounded-sm bg-neutral-100">
-          <Image src={src} alt={altText ?? ""} width={width ?? 1200} height={height ?? 630} className="w-full object-cover" />
+          <Image
+            src={src}
+            alt={altText ?? ""}
+            width={width ?? 1200}
+            height={height ?? 630}
+            className="w-full object-cover"
+          />
         </div>
         {altText && (
-          <figcaption className="mt-2.5 text-[12px] text-neutral-400">{altText}</figcaption>
+          <figcaption className="mt-2.5 text-[12px] text-neutral-400">
+            {altText}
+          </figcaption>
         )}
       </figure>
     ) : null,
@@ -482,11 +582,7 @@ export default function ArticleContent({ article }: { article: Article }) {
       </div>
 
       {/* ── Three-column body — Rothschild layout ───────────────────────── */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-x-16">
-
-        {/* LEFT — metadata + share (sticky) */}
-        <MetaSidebar article={article} />
-
+      <div className="mx-auto grid max-w-6xl grid-cols-1 px-6 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-x-16">
         {/* CENTRE — body prose with photos woven in */}
         <article className="w-full min-w-0 pb-24">
           {sections.map((section, idx) => (
@@ -494,7 +590,11 @@ export default function ArticleContent({ article }: { article: Article }) {
               {/* Body prose section */}
               {section.children.length > 0 && (
                 <RichText
-                  content={{ children: section.children } as Parameters<typeof RichText>[0]["content"]}
+                  content={
+                    { children: section.children } as Parameters<
+                      typeof RichText
+                    >[0]["content"]
+                  }
                   renderers={richTextRenderers}
                 />
               )}
@@ -521,6 +621,8 @@ export default function ArticleContent({ article }: { article: Article }) {
           <References references={article.references} />
         </article>
 
+        {/* RIGHT — metadata + share (sticky) */}
+        <MetaSidebar article={article} />
       </div>
 
       {/* Lightbox — rendered at root, shared across all inline photos */}

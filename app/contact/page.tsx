@@ -5,7 +5,7 @@ import PageHeader from "@/components/ui/page-header";
 function Contact() {
   return (
     <main>
-      <PageHeader prefix="Contact Us" title="Contact Us" />
+      <PageHeader title="Contact Us" />
       <GeneralEnquiries />
       <GettingInvolved />
     </main>

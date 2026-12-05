@@ -5,6 +5,12 @@ import Mission from "@/components/mission";
 import PageHeader from "@/components/ui/page-header";
 import Vision from "@/components/vision";
 import WaysToGive from "@/components/ways-to-give";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Us | The Bancey Foundation",
+  description: "",
+};
 
 function About() {
   return (

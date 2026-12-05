@@ -21,15 +21,15 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Who We Are", href: "/about" },
+  { label: "About", href: "/about" },
   {
-    label: "What We Do",
+    label: "Our Work",
     children: [
       {
         label: "Gender Equity & Inclusion",
         description:
           "TBF is dedicated to dismantling barriers and fostering an environment where every individual, regardless of gender, has the opportunity to contribute and succeed.",
-        href: "/focus-areas/gender-equality",
+        href: "/focus-areas/gender-equity",
       },
       {
         label: "Youth Empowerment & Skill Development",
@@ -213,8 +213,6 @@ function DesktopDropdown({
         className={cn(
           "fixed left-0 right-0 top-16 z-40",
           "bg-white shadow-xl",
-          // 3px primary stripe at top — editorial accent
-          "border-t-[3px] border-primary",
           "transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]",
           isOpen
             ? "opacity-100 translate-y-0 pointer-events-auto"

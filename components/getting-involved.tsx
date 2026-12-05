@@ -1,3 +1,4 @@
+import { TBF_EMAIL, TBF_PHONE_NUMBERS } from "@/lib/contact";
 import Link from "next/link";
 
 const CONTACT_SECTIONS = [
@@ -13,8 +14,14 @@ const CONTACT_SECTIONS = [
     heading: "Call us",
     body: "Our team is available to answer questions about our programmes, partnerships, and how to get involved.",
     links: [
-      { label: TBF_PHONE_PRIMARY, href: TBF_PHONE_PRIMARY_HREF },
-      { label: TBF_PHONE_SECONDARY, href: TBF_PHONE_SECONDARY_HREF },
+      {
+        label: TBF_PHONE_NUMBERS.primary,
+        href: `tel:${TBF_PHONE_NUMBERS.primary}`,
+      },
+      {
+        label: TBF_PHONE_NUMBERS.secondary,
+        href: `tel:${TBF_PHONE_NUMBERS.secondary}`,
+      },
     ],
   },
   {
@@ -23,7 +30,7 @@ const CONTACT_SECTIONS = [
     links: [
       {
         label: TBF_EMAIL,
-        href: TBF_EMAIL_HREF,
+        href: `mailto:${TBF_EMAIL}`,
       },
     ],
   },

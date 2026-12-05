@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icons } from "./ui/icons";
-import { TBF_PHONE_PRIMARY, TBF_PHONE_PRIMARY_HREF, TBF_EMAIL, TBF_EMAIL_HREF, SOCIAL } from "@/lib/contact";
+import { TBF_PHONE_NUMBERS, TBF_EMAIL, SOCIAL } from "@/lib/contact";
 
 const sections = [
   {
@@ -34,9 +34,17 @@ const sections = [
   },
 ];
 
-const SOCIAL = [
-  { icon: Icons.facebook, label: SOCIAL.facebook.label, href: SOCIAL.facebook.href },
-  { icon: Icons.instagram, label: SOCIAL.instagram.label, href: SOCIAL.instagram.href },
+const SOCIALS = [
+  {
+    icon: Icons.facebook,
+    label: SOCIAL.facebook.label,
+    href: SOCIAL.facebook.href,
+  },
+  {
+    icon: Icons.instagram,
+    label: SOCIAL.instagram.label,
+    href: SOCIAL.instagram.href,
+  },
   { icon: Icons.x, label: "X (Twitter)", href: "#" },
   { icon: Icons.threads, label: "Threads", href: "#" },
   { icon: Icons.linkedIn, label: "LinkedIn", href: "#" },
@@ -63,7 +71,7 @@ function Footer() {
                   <span className="sr-only">The Bancey Foundation</span>
                 </div>
                 <div className="flex flex-wrap items-stretch shrink-0 gap-2">
-                  {SOCIAL.map(({ icon: Icon, label, href }) => (
+                  {SOCIALS.map(({ icon: Icon, label, href }) => (
                     <div
                       key={label}
                       className="w-12 h-12 flex flex-col items-stretch basis-auto shrink-0"
@@ -112,13 +120,13 @@ function Footer() {
               <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8">
                 <div className="flex flex-col gap-3 text-sm">
                   <Link
-                    href={TBF_PHONE_PRIMARY_HREF}
+                    href={TBF_PHONE_NUMBERS.primary}
                     className="hover:text-primary transition-colors"
                   >
                     +233 54 503 3909
                   </Link>
                   <Link
-                    href={TBF_EMAIL_HREF}
+                    href={`mailto:${TBF_EMAIL}`}
                     className="hover:text-primary transition-colors"
                   >
                     contact@thebanceyfoundation.org
@@ -133,7 +141,7 @@ function Footer() {
                       href="https://abassmutala.github.io/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-primary"
+                      className="hover:text-[#FF5714] transition-colors ease-in-out duration-150"
                     >
                       {/* Maven Labs SVG wordmark */}
                       <svg
